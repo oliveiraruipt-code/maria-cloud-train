@@ -1,0 +1,8 @@
+{
+  "appId": "com.mariacloudtrain.app",
+  "appName": "Comboio da Maria",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": true
+  }
+}

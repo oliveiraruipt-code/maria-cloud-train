@@ -1,0 +1,20 @@
+{
+  "name": "maria-cloud-train",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Comboio das Nuvens da Maria v0.1 - Comboio magico com passagens de nivel, cupcakes voadores e mundos encantados",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2",
+    "vite": "^5.4.10"
+  }
+}

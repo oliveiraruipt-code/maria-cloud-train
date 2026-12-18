@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Comboio das Nuvens da Maria</title>
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- HUD durante o jogo -->
+    <div id="hud" class="hidden">
+      <div class="hud-top">
+        <div class="hud-pill hud-hearts" id="hud-hearts" aria-label="Corações"></div>
+
+        <div class="hud-progress-wrap">
+          <div class="hud-world-label" id="hud-world-label">Vale dos Morangos</div>
+          <div class="hud-progress-bar">
+            <div class="hud-progress-fill" id="hud-progress-fill"></div>
+            <span class="hud-progress-train" id="hud-progress-train">🚂</span>
+            <span class="hud-progress-goal">🏰</span>
+          </div>
+        </div>
+
+        <div class="hud-right-group">
+          <div class="hud-pill" id="hud-stars">⭐ 0</div>
+          <div class="hud-pill" id="hud-cupcakes">🧁 0</div>
+          <button class="hud-icon-btn" id="btn-mute" title="Som">🔊</button>
+          <button class="hud-icon-btn" id="btn-pause" title="Pausa">⏸️</button>
+        </div>
+      </div>
+
+      <div class="hud-flight-row">
+        <div class="flight-meter">
+          <span class="flight-icon">🪽</span>
+          <div class="flight-bar-bg">
+            <div class="flight-bar-fill" id="hud-flight-fill"></div>
+          </div>
+          <span class="flight-text" id="hud-flight-text">Apanha 🧁 para voar!</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controlos táteis -->
+    <div id="touch-controls" class="hidden">
+      <div class="touch-left">
+        <button class="touch-btn touch-whistle" id="btn-whistle">
+          <span class="btn-emoji">📣</span>
+          <span class="btn-label">Chu-Chu!</span>
+        </button>
+        <button class="touch-btn touch-dive" id="btn-dive">
+          <span class="btn-emoji">⬇️</span>
+          <span class="btn-label">Descer</span>
+        </button>
+      </div>
+      <div class="touch-right">
+        <button class="touch-btn touch-fly" id="btn-fly">
+          <span class="btn-emoji">✨</span>
+          <span class="btn-label">SALTAR / VOAR</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Inicial -->
+    <div id="menu-overlay" class="overlay">
+      <div class="card menu-card">
+        <div class="badge-tag">✨ Edição Especial da Maria • v0.1</div>
+        <h1>🚂 Comboio das Nuvens</h1>
+        <p class="subtitle">
+          Salta as <strong>passagens de nível</strong>, apanha <strong>cupcakes no ar</strong> e voa por cima das nuvens!
+        </p>
+
+        <div class="stats-bar">
+          <span>⭐ Estrelas guardadas: <strong id="menu-total-stars">0</strong></span>
+          <span>🧁 Recorde de cupcakes: <strong id="menu-best-cupcakes">0</strong></span>
+        </div>
+
+        <div class="section-block">
+          <div class="section-title">🌍 Escolhe o Mundo</div>
+          <div class="cards-grid worlds-grid" id="world-selector"></div>
+        </div>
+
+        <div class="section-block">
+          <div class="section-title">🚂 Escolhe o teu Comboio</div>
+          <div class="cards-grid trains-grid" id="train-selector"></div>
+        </div>
+
+        <div class="section-block">
+          <div class="section-title">🌸 Ritmo da Viagem</div>
+          <div class="diff-row" id="difficulty-selector"></div>
+        </div>
+
+        <button class="primary-btn" id="btn-start">🚂 Partir para a Aventura!</button>
+      </div>
+    </div>
+
+    <!-- Pausa -->
+    <div id="pause-overlay" class="overlay hidden">
+      <div class="card small-card">
+        <h2>⏸️ Pausa na Estação</h2>
+        <p class="subtitle">O comboio está à espera da Maria!</p>
+        <div class="btn-stack">
+          <button class="primary-btn" id="btn-resume">▶️ Continuar Viagem</button>
+          <button class="secondary-btn" id="btn-restart-pause">🔄 Recomeçar Mundo</button>
+          <button class="secondary-btn" id="btn-menu-pause">🏠 Voltar ao Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fim do Mundo (Vitória ou Tentar de Novo) -->
+    <div id="end-overlay" class="overlay hidden">
+      <div class="card small-card">
+        <div class="end-emoji" id="end-emoji">🎉</div>
+        <h2 id="end-title">Parabéns, Maria!</h2>
+        <p class="subtitle" id="end-subtitle"></p>
+        <div class="end-stats" id="end-stats"></div>
+        <div class="btn-stack">
+          <button class="primary-btn" id="btn-next-world">🌈 Próximo Mundo</button>
+          <button class="secondary-btn" id="btn-retry">🔄 Jogar Outra Vez</button>
+          <button class="secondary-btn" id="btn-menu-end">🏠 Menu Principal</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
